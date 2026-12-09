@@ -2,7 +2,9 @@
 
 一份面向普通用户的图文安装教程，覆盖 ALemonJS 两套外壳：手机端 **ALemonAPP**、电脑端 **ALemonX**。
 
-在线预览：https://alemonjs-install-guide.app.workbuddy.host/?sharecode=4R2JICRGRO
+在线浏览：https://ll-cn.github.io/alemonjs-install-guide/
+
+仓库地址：https://github.com/ll-cn/alemonjs-install-guide
 
 ## 内容
 
