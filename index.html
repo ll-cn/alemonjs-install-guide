@@ -1,0 +1,1341 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ALemonJS 安装教程 · 手机 ALemonAPP 与 电脑 ALemonX</title>
+<style>
+  :root{
+    --bg:#fbfbfd;
+    --card:#ffffff;
+    --line:#e6e6ec;
+    --ink:#1b1b22;
+    --ink2:#5c5c6b;
+    --ink3:#8a8a99;
+    --accent:#2f6bff;
+    --accent-soft:#eef3ff;
+    --code-bg:#f5f6f9;
+    --warn-bg:#fff8e8;
+    --warn-line:#f0d49a;
+    --ok-bg:#eefaf2;
+    --ok-line:#a9dfc0;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.75;
+    font-size:15.5px;
+  }
+  .wrap{max-width:900px;margin:0;padding:0 0 90px}
+
+  header.hero{
+    padding:52px 0 30px;
+    border-bottom:1px solid var(--line);
+    margin-bottom:34px;
+  }
+  .kicker{
+    display:inline-block;
+    font-size:12.5px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--accent);
+    background:var(--accent-soft);
+    padding:4px 10px;
+    border-radius:999px;
+    margin-bottom:16px;
+  }
+  h1{
+    font-size:32px;
+    line-height:1.3;
+    margin:0 0 14px;
+    letter-spacing:-.01em;
+    font-weight:650;
+  }
+  .lead{color:var(--ink2);margin:0;font-size:16px}
+  .meta{margin-top:18px;font-size:13px;color:var(--ink3)}
+  .meta a{color:var(--ink2)}
+
+  h2{
+    font-size:22px;
+    margin:52px 0 6px;
+    padding-top:14px;
+    letter-spacing:-.01em;
+    font-weight:640;
+  }
+  h2 .num{
+    color:var(--accent);
+    font-variant-numeric:tabular-nums;
+    margin-right:8px;
+  }
+  h3{font-size:17px;margin:30px 0 8px;font-weight:620}
+  h3 .tag{
+    font-size:12px;
+    font-weight:500;
+    color:var(--ink2);
+    background:var(--code-bg);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:2px 7px;
+    margin-left:8px;
+    vertical-align:2px;
+    white-space:nowrap;
+  }
+  p{margin:10px 0}
+  ul,ol{margin:10px 0;padding-left:22px}
+  li{margin:5px 0}
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(47,107,255,.28)}
+  a:hover{border-bottom-color:var(--accent)}
+  strong{font-weight:640}
+  code{
+    font-family:ui-monospace,SFMono-Regular,"Cascadia Code",Consolas,Menlo,monospace;
+    font-size:.9em;
+    background:var(--code-bg);
+    border:1px solid var(--line);
+    border-radius:5px;
+    padding:1px 5px;
+    word-break:break-all;
+  }
+
+  .toc{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:18px 22px;
+    margin:0 0 10px;
+  }
+  .toc-title{font-size:12.5px;letter-spacing:.08em;color:var(--ink3);text-transform:uppercase;margin-bottom:10px}
+  .toc ol{margin:0;padding-left:18px;columns:2;column-gap:32px}
+  .toc li{margin:4px 0;font-size:14.5px}
+  .toc a{border:none;color:var(--ink)}
+
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:20px 22px;
+    margin:16px 0;
+  }
+
+  .codewrap{position:relative;margin:12px 0}
+  pre{
+    margin:0;
+    background:var(--code-bg);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:14px 16px;
+    overflow-x:auto;
+    font-family:ui-monospace,SFMono-Regular,"Cascadia Code",Consolas,Menlo,monospace;
+    font-size:13.2px;
+    line-height:1.65;
+    color:#1a1a22;
+  }
+  pre code{background:none;border:none;padding:0;font-size:inherit;word-break:normal}
+  .copy{
+    position:absolute;
+    top:8px;right:8px;
+    font-size:12px;
+    color:var(--ink2);
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:7px;
+    padding:3px 9px;
+    cursor:pointer;
+    opacity:0;
+    transition:opacity .15s;
+  }
+  .codewrap:hover .copy{opacity:1}
+  .copy:active{background:var(--accent-soft);color:var(--accent)}
+
+  .note,.warn,.ok{
+    border-radius:10px;
+    padding:12px 16px;
+    margin:14px 0;
+    font-size:14.5px;
+    border:1px solid var(--line);
+    background:var(--code-bg);
+  }
+  .warn{background:var(--warn-bg);border-color:var(--warn-line)}
+  .ok{background:var(--ok-bg);border-color:var(--ok-line)}
+  .note b,.warn b,.ok b{display:block;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin-bottom:4px}
+
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin:14px 0;
+    font-size:14px;
+  }
+  th,td{
+    text-align:left;
+    padding:9px 12px;
+    border-bottom:1px solid var(--line);
+    vertical-align:top;
+  }
+  th{font-weight:620;color:var(--ink2);font-size:13px;letter-spacing:.02em;background:var(--code-bg)}
+  tbody tr:last-child td{border-bottom:none}
+  td code{font-size:12.5px}
+
+  .flow{
+    display:grid;
+    grid-template-columns:1fr auto 1fr;
+    gap:14px;
+    align-items:center;
+    margin:18px 0;
+  }
+  .flow .box{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:14px 16px;
+    text-align:center;
+  }
+  .flow .box .t{font-weight:640;font-size:15px}
+  .flow .box .d{font-size:13px;color:var(--ink2);margin-top:2px}
+  .flow .core{
+    background:var(--accent-soft);
+    border-color:#cddcff;
+  }
+  .flow .arrow{color:var(--ink3);font-size:20px;text-align:center}
+
+  .steps{counter-reset:s;list-style:none;padding:0;margin:12px 0}
+  .steps>li{
+    position:relative;
+    padding-left:38px;
+    margin:14px 0;
+    counter-increment:s;
+  }
+  .steps>li::before{
+    content:counter(s);
+    position:absolute;
+    left:0;top:1px;
+    width:24px;height:24px;
+    border-radius:50%;
+    background:var(--accent-soft);
+    color:var(--accent);
+    font-size:12.5px;
+    font-weight:640;
+    display:flex;align-items:center;justify-content:center;
+    border:1px solid #d3e0ff;
+  }
+
+  footer{
+    margin-top:60px;
+    padding-top:22px;
+    border-top:1px solid var(--line);
+    font-size:13px;
+    color:var(--ink3);
+  }
+  footer a{color:var(--ink2)}
+
+  @media (max-width:640px){
+    h1{font-size:25px}
+    h2{font-size:19px}
+    .toc ol{columns:1}
+    .flow{grid-template-columns:1fr;gap:8px}
+    .flow .arrow{transform:rotate(90deg)}
+    body{font-size:15px}
+  }
+  .step{
+    border-left:2px solid var(--line);
+    padding:2px 0 4px 20px;
+    margin:26px 0;
+  }
+  .step-h{
+    display:flex;align-items:center;gap:10px;
+    font-size:16.5px;font-weight:640;
+    margin:0 0 6px;
+  }
+  .step-n{
+    flex:0 0 auto;
+    width:26px;height:26px;border-radius:8px;
+    background:var(--accent);color:#fff;
+    font-size:13px;font-weight:650;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .step p{margin:8px 0}
+  .shot{
+    display:block;width:100%;max-width:290px;
+    margin:12px auto;
+    border:1px solid var(--line);border-radius:12px;background:#fff;
+    box-shadow:0 6px 18px rgba(20,22,40,.07);
+    cursor:zoom-in;
+  }
+  .shot.wide{max-width:740px}
+  .shot.full{max-width:100%}
+  .shot-cap{
+    text-align:center;font-size:12.5px;color:var(--ink3);
+    margin:-4px 0 16px;
+  }
+  .shots{
+    display:flex;flex-wrap:wrap;gap:14px;
+    justify-content:center;align-items:flex-start;
+    margin:14px 0;
+  }
+  .shots .shot{margin:0;max-width:230px}
+  .branch{
+    border:1px dashed #ccd6ea;
+    background:#fafbff;
+    border-radius:12px;
+    padding:14px 18px;
+    margin:18px 0;
+  }
+  .branch>.branch-t{
+    font-size:13px;font-weight:650;color:#3a5bd0;
+    margin-bottom:6px;
+  }
+  .branch .shot{max-width:250px}
+  .lb{
+    position:fixed;inset:0;z-index:99;
+    background:rgba(14,16,26,.88);
+    display:none;align-items:center;justify-content:center;
+    padding:20px;cursor:zoom-out;
+  }
+  .lb.on{display:flex}
+  .lb img{max-width:100%;max-height:100%;border-radius:8px}
+
+  .layout{
+    display:grid;
+    grid-template-columns:236px minmax(0,1fr);
+    gap:40px;
+    max-width:1160px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+  .side{
+    position:sticky;
+    top:0;
+    align-self:start;
+    max-height:100vh;
+    overflow-y:auto;
+    padding:38px 0 40px;
+  }
+  .side-h{
+    font-size:13px;
+    font-weight:650;
+    padding:0 10px 10px;
+    border-bottom:1px solid var(--line);
+  }
+  .side-nav{padding-top:4px}
+  .grp{
+    font-size:11px;
+    letter-spacing:.1em;
+    color:var(--ink3);
+    margin:18px 0 5px;
+    padding-left:10px;
+  }
+  .grp.main{
+    font-size:15px;
+    font-weight:650;
+    color:var(--ink);
+    letter-spacing:0;
+    margin:24px 0 7px;
+    padding-left:10px;
+  }
+  .grp.main.red{color:#c22f2f}
+  .side-nav a{
+    display:block;
+    padding:6px 10px;
+    border-radius:8px;
+    font-size:13.5px;
+    color:var(--ink2);
+    border:none;
+    line-height:1.45;
+  }
+  .side-nav a:hover{background:var(--code-bg);color:var(--ink)}
+  .side-nav a.on{background:var(--accent-soft);color:var(--accent);font-weight:620}
+  .side-nav a.red{color:#d93a3a}
+  .side-nav a.red:hover{background:#fdeeee;color:#c22f2f}
+  .side-nav a.red.on{background:#fdeeee;color:#c22f2f;font-weight:620}
+  .side-toggle{display:none}
+  .side-mask{display:none}
+  h2{scroll-margin-top:18px}
+  h3{scroll-margin-top:18px}
+
+  @media (max-width:920px){
+    .layout{display:block;max-width:none;padding:0 18px}
+    .side{
+      position:fixed;
+      top:0;bottom:0;left:0;
+      width:274px;
+      max-height:none;
+      background:#fff;
+      z-index:90;
+      padding:22px 14px 40px;
+      transform:translateX(-103%);
+      transition:transform .24s ease;
+      box-shadow:0 0 40px rgba(20,22,40,.18);
+    }
+    .side.on{transform:none}
+    .side-mask{
+      display:block;
+      position:fixed;inset:0;
+      background:rgba(15,17,28,.42);
+      z-index:85;
+      opacity:0;pointer-events:none;
+      transition:opacity .24s;
+    }
+    .side-mask.on{opacity:1;pointer-events:auto}
+    .side-toggle{
+      display:flex;align-items:center;gap:6px;
+      position:fixed;top:14px;right:14px;z-index:95;
+      background:#fff;border:1px solid var(--line);
+      border-radius:999px;
+      padding:7px 13px;
+      font-family:inherit;
+      font-size:13px;color:var(--ink2);
+      box-shadow:0 4px 16px rgba(20,22,40,.1);
+      cursor:pointer;
+    }
+    .side-toggle:active{background:var(--code-bg)}
+    .wrap{padding:0 0 70px}
+    header.hero{padding-top:58px}
+  }
+
+  .reslink{
+    display:inline-flex;
+    align-items:baseline;
+    gap:10px;
+    margin:8px 0 4px;
+    padding:10px 16px;
+    border:1px solid #cddcff;
+    background:var(--accent-soft);
+    border-radius:10px;
+    color:var(--accent);
+    font-weight:620;
+    border-bottom:1px solid #cddcff;
+  }
+  .reslink:hover{background:#e6eeff}
+  .reslink span{font-weight:400;color:var(--ink2);font-size:13px}
+
+  .alert-red{
+    border:1px solid #f0c4c4;
+    border-left:4px solid #d93a3a;
+    background:#fdf3f3;
+    border-radius:10px;
+    padding:14px 18px;
+    margin:16px 0 20px;
+    color:#8a2020;
+    font-size:14px;
+    line-height:1.7;
+  }
+  .alert-red b{color:#c22f2f;display:block;margin-bottom:4px;font-size:14px}
+  .alert-red strong{color:#c22f2f}
+
+  .todo{
+    border:1px dashed #d5d9e4;
+    background:#fafbfd;
+    border-radius:14px;
+    padding:26px 24px;
+    margin:18px 0;
+    text-align:center;
+  }
+  .todo-t{
+    font-size:16px;
+    font-weight:650;
+    color:var(--ink);
+    margin-bottom:8px;
+  }
+  .todo p{color:var(--ink2);font-size:14px;margin:6px 0}
+  .todo .todo-list{
+    margin:14px auto 0;
+    max-width:420px;
+    text-align:left;
+    font-size:13.5px;
+    color:var(--ink3);
+    line-height:1.9;
+  }
+
+  @media print{
+    .side,.side-toggle,.side-mask{display:none}
+    .layout{display:block;max-width:none;padding:0}
+  }
+
+  @media print{
+    body{background:#fff}
+    .copy{display:none}
+    h2{page-break-after:avoid}
+    pre,.card{page-break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<button class="side-toggle" type="button" aria-label="打开目录">☰ 目录</button>
+<div class="side-mask"></div>
+<div class="layout">
+<aside class="side">
+  <div class="side-h">ALemonJS 安装教程</div>
+  <nav class="side-nav">
+    <div class="grp">开始</div>
+    <a href="#s0">先搞清三样东西</a>
+    <div class="grp main">电脑版 ALemonX</div>
+    <a href="#s1">安装与首次启动</a>
+    <div class="grp main">手机版 ALemonAPP</div>
+    <a href="#s2">安装 App 指引</a>
+    <a href="#s3b">完整实操：QQ Bot + 大肥鱼</a>
+    <a href="#s6">安装云崽 + 连接平台</a>
+    <div class="grp main">插件错误解决方式</div>
+    <a href="#s3c">安装插件错误问题</a>
+    <a href="#s3d">官方机器人扫码失效错误</a>
+    <div class="grp">通用</div>
+    <a href="#s3e">支持平台目录</a>
+    <a href="#s3">连平台与配置</a>
+    <div class="grp main red">常见问题</div>
+    <a href="#s7a">开启全量权限</a>
+    <a href="#s7b">创建 DeepSeek API Key</a>
+    <a href="#s7c">反馈群号</a>
+    <div class="grp">排查与速查</div>
+    <a href="#s4">常见问题排查</a>
+    <a href="#s5">链接与命令速查</a>
+  </nav>
+</aside>
+<main class="wrap">
+
+<header class="hero">
+  <span class="kicker">安装指南 · alemonjs.com</span>
+  <h1>ALemonJS 两套装法：手机 App 与 电脑版 ALemonX</h1>
+  <p class="lead">
+    先分清一件事：alemonjs 是一个跑机器人的框架，它自己不带你需要的“外壳”。
+    官网给了两个现成外壳——安卓端的 <strong>ALemonAPP</strong>（装 App 就能跑），和电脑端的 <strong>ALemonX</strong>（浏览器里的本地工作台）。
+    下面是两边的完整安装与首次使用流程。
+  </p>
+  <p class="meta">
+    资料依据：<a href="https://alemonjs.com/" target="_blank" rel="noopener">alemonjs.com</a> 官网与文档（
+    <a href="https://alemonjs.com/docs/alemonx/getting-started/install" target="_blank" rel="noopener">ALemonX 安装</a>、
+    <a href="https://alemonjs.com/docs/alemonx/getting-started/quick-start" target="_blank" rel="noopener">工作站开始</a>、
+    <a href="https://alemonjs.com/docs/alemonjsDocs/getting-started/install" target="_blank" rel="noopener">框架安装</a>、
+    <a href="https://alemonjs.com/docs/environment" target="_blank" rel="noopener">连接平台</a>）。
+  </p>
+</header>
+
+<h2 id="s0"><span class="num">01</span>先搞清三样东西</h2>
+
+<p>官网首页把生态拆成了几块，名称很像但用途不同，装错就白折腾了：</p>
+
+<table>
+  <thead>
+    <tr><th style="width:23%">名称</th><th style="width:19%">形态</th><th>用途</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>ALemonJS</strong></td>
+      <td>npm 包 / 代码</td>
+      <td>框架本体。写路由和响应的地方，需要自己装 Node.js，适合开发者。</td>
+    </tr>
+    <tr>
+      <td><strong>ALemonX</strong><br><code>alx</code></td>
+      <td>电脑程序 + 网页界面</td>
+      <td>本地工作台。建项目、装依赖、跑进程、看日志、让 Agent 改代码，全在一个浏览器页面里完成。</td>
+    </tr>
+    <tr>
+      <td><strong>ALemonAPP</strong></td>
+      <td>安卓 App（APK）</td>
+      <td>手机上的运行环境。<em>安装 App = 启动机器人</em>，不用碰命令行。</td>
+    </tr>
+    <tr>
+      <td><strong>TestOne</strong></td>
+      <td>VS Code 插件</td>
+      <td>本地测试环境，不用登录真实聊天平台就能发指令、看消息格式。</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="flow">
+  <div class="box core">
+    <div class="t">ALemonJS 框架</div>
+    <div class="d">事件 · 路由 · 消息格式</div>
+  </div>
+  <div class="arrow">↔</div>
+  <div class="box">
+    <div class="t">ALemonX / ALemonAPP</div>
+    <div class="d">电脑工作台 / 手机 App</div>
+  </div>
+</div>
+
+<div class="note">
+  <b>关键结论</b>
+  这两个外壳都自带运行环境（ALemonX 内置了模板和 Yarn，ALemonAPP 直接把整套环境打进安装包），所以<strong>普通用户不需要另外安装 Node.js</strong>。只有走 <code>npm create alemonjs</code> 那条路才需要。
+</div>
+
+<h2 id="s1"><span class="num">02</span>电脑版 ALemonX 安装（Windows / macOS / Linux）</h2>
+
+<p>三种装法，任选其一。中国大陆网络优先看方式 B（手动包）。</p>
+
+<h3>方式 A：一行命令脚本安装<span class="tag">最省事</span></h3>
+
+<p><strong>Windows</strong>：开始菜单搜索 “PowerShell” 打开，粘贴执行：</p>
+
+<div class="codewrap">
+<pre><code>irm https://raw.githubusercontent.com/lemonade-lab/alemonx/main/scripts/install.ps1 | iex</code></pre>
+<button class="copy">复制</button>
+</div>
+
+<p><strong>macOS / Linux / FreeBSD</strong>：在终端执行：</p>
+
+<div class="codewrap">
+<pre><code>curl -fsSL https://raw.githubusercontent.com/lemonade-lab/alemonx/main/scripts/install.sh | sh</code></pre>
+<button class="copy">复制</button>
+</div>
+
+<div class="warn">
+  <b>注意</b>
+  脚本要从 GitHub 拉取文件，国内经常超时。失败就改用方式 B；如果提示“禁止运行脚本”，先在 PowerShell 里执行
+  <code>Set-ExecutionPolicy -Scope Process Bypass</code> 再重试（只对当前窗口生效）。
+</div>
+
+<h3>方式 B：手动下载压缩包<span class="tag">国内推荐</span></h3>
+
+<ol class="steps">
+  <li>
+    打开 <a href="https://github.com/lemonade-lab/alemonx/releases" target="_blank" rel="noopener">GitHub Releases</a>，
+    按你的系统挑包：
+    <table>
+      <thead><tr><th style="width:32%">系统</th><th>文件</th></tr></thead>
+      <tbody>
+        <tr><td>Windows x64（绝大多数电脑）</td><td><code>alx-windows-amd64.zip</code></td></tr>
+        <tr><td>Windows ARM64（骁龙本）</td><td><code>alx-windows-arm64.zip</code></td></tr>
+        <tr><td>Windows 32 位</td><td><code>alx-windows-386.zip</code></td></tr>
+        <tr><td>macOS Apple 芯片（M 系列）</td><td><code>alx-darwin-arm64.zip</code></td></tr>
+        <tr><td>macOS Intel</td><td><code>alx-darwin-amd64.zip</code></td></tr>
+        <tr><td>Linux x64 / ARM64 / ARMv7</td><td><code>alx-linux-amd64.zip</code> 等</td></tr>
+      </tbody>
+    </table>
+  </li>
+  <li>
+    下载慢就走官网代理，把 <code>{版本}</code> 和 <code>{包名}</code> 换成实际值（版本号以 Releases 页最新为准，下例是 v0.2.19）：
+    <div class="codewrap">
+<pre><code>https://download.alemonjs.com/application/alemonx/v0.2.19/alx-windows-amd64.zip</code></pre>
+<button class="copy">复制</button>
+</div>
+    也可以给 GitHub 地址加镜像前缀：<code>https://ghfast.top/</code> + 原始下载链接。
+  </li>
+  <li>
+    解压到一个<strong>固定目录</strong>（例如 <code>D:\ALemonX</code>）。别放桌面或临时目录，后面后台服务要用到这个路径。
+  </li>
+  <li>
+    <strong>Windows</strong>：双击 <code>alx.exe</code>。<br>
+    <strong>macOS / Linux</strong>：先授权再运行——
+    <div class="codewrap">
+<pre><code>chmod +x alx
+./alx</code></pre>
+<button class="copy">复制</button>
+</div>
+  </li>
+</ol>
+
+<div class="warn">
+  <b>Windows 提示“没有权限” / 被拦截</b>
+  右键 <code>alx.exe</code> → 以管理员身份运行；同时把该目录加入 Windows Defender 排除项，避免 exe 被误删。
+</div>
+
+<h3>方式 C：Docker<span class="tag">服务器 / NAS</span></h3>
+
+<p>在任意目录建 <code>docker-compose.yml</code>，然后 <code>docker compose up -d</code>：</p>
+
+<div class="codewrap">
+<pre><code>services:
+  alx:
+    image: ccr.ccs.tencentyun.com/ningmengchongshui/alemonx:latest
+    container_name: alx
+    restart: unless-stopped
+    ports:
+      - '17390:17390'
+    environment:
+      TZ: Asia/Shanghai
+      HOME: /data
+      XDG_CONFIG_HOME: /data/config
+      XDG_CACHE_HOME: /data/cache
+      ALX_DEPLOYMENT: production
+      ALX_OPS_STORAGE: sqlite
+      ALX_CONTAINER: '1'
+      ALX_WORKSPACE: /app/workspace
+      ALEMONJS_SETUP_ROOTS: /app/workspace
+      ALX_PRIVILEGED_MODE: disabled
+    volumes:
+      - ./data:/data
+      - ./workspace:/app/workspace
+    healthcheck:
+      test: ['CMD-SHELL', 'curl -fsS http://127.0.0.1:17390/healthz >/dev/null']
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s</code></pre>
+<button class="copy">复制</button>
+</div>
+
+<h3>首次启动与界面</h3>
+
+<ol class="steps">
+  <li>
+    启动后终端会打印访问地址，默认是 <strong><code>http://127.0.0.1:17390</code></strong>。浏览器打开它。
+  </li>
+  <li>
+    进入引导页，按目的选：
+    <ul>
+      <li>只想体验机器人 → 选<strong>源码版机器人</strong>模板，开箱能跑。</li>
+      <li>要自己写代码 → 选<strong>开发模板</strong>，生成可编辑的项目骨架。</li>
+    </ul>
+  </li>
+  <li>
+    项目页里可以“创建项目 / 导入本地目录 / 克隆 Git 仓库”，进来先做一次<strong>环境与依赖检查</strong>，缺什么这里会直接提示。
+  </li>
+  <li>
+    运行页里看端口、升级或重装依赖，然后二选一：<strong>前台运行</strong>（方便看实时输出、改完即时重启）或 <strong>PM2 后台启动</strong>（关掉窗口也继续跑）。
+  </li>
+</ol>
+
+<p>目录约定（大概知道东西放哪就行）：</p>
+
+<div class="codewrap">
+<pre><code>workspace/            统一工作区（默认在程序运行目录下）
+├── templates/        项目模板（首次启动从内嵌模板生成，可改）
+├── packages/         工具目录（Yarn 副本，PM2 首次使用时装到这里）
+└── bots/             新建机器人的默认落点
+plugins/              系统插件目录，拖进去自动加载</code></pre>
+<button class="copy">复制</button>
+</div>
+
+<h3>让它常驻后台<span class="tag">alx 命令</span></h3>
+
+<div class="codewrap">
+<pre><code>alx install --port 17390 --workspace D:\ALemonX\workspace   # 注册后台服务
+alx start          # 启动
+alx status         # 看状态
+alx logs --lines 200 --follow   # 跟踪日志
+alx restart        # 重启
+alx stop           # 停止
+alx doctor         # 服务 / 健康 / 开发环境一次诊断
+alx update         # 检查并更新 alx
+alx open           # 直接打开工作台地址</code></pre>
+<button class="copy">复制</button>
+</div>
+
+<div class="warn">
+  <b>安全提醒（重要）</b>
+  <code>alx</code> 默认监听 <code>0.0.0.0</code>，也就是<strong>同一局域网内的设备都能访问</strong>。
+  只想本机用，加参数 <code>alx --host 127.0.0.1</code>；需要远程访问就先开启认证并配好防火墙，别裸奔在公网上。
+</div>
+
+<h2 id="s2"><span class="num">03</span>手机 App ALemonAPP 安装（Android）</h2>
+
+<p>官网目前给的是安卓通用安装包（iOS 没有对应 App）。包体偏大是正常的——整套运行环境都打进去了。</p>
+
+<div class="card">
+  <p style="margin:0">
+    <strong>下载地址</strong>（官网直链，通用包）<br>
+    <a href="https://download.alemonjs.com/application/alemonapp/app-universal-release.apk" target="_blank" rel="noopener">
+      https://download.alemonjs.com/application/alemonapp/app-universal-release.apk
+    </a>
+    <br>
+    <span style="color:var(--ink2);font-size:14px">文件约 560 MB，装完占更多空间。建议留出 1.5 GB 以上余量，尽量用 Wi-Fi 下载。</span>
+  </p>
+</div>
+
+<ol class="steps">
+  <li>
+    用手机浏览器打开下载链接，等下载完（大文件别中途切网）。文件会落在“下载 / Download”目录。
+  </li>
+  <li>
+    允许安装未知来源应用。各家路径略有差异：
+    <ul>
+      <li>原生 / 小米：设置 → 应用 → 特殊应用权限 → <strong>安装未知应用</strong> → 选中你的浏览器或文件管理器 → 允许</li>
+      <li>华为 / 荣耀：设置 → 安全 → 更多安全设置 → <strong>外部来源应用下载</strong></li>
+      <li>三星：设置 → 生物识别和安全 → <strong>安装未知应用</strong></li>
+      <li>找不到就进设置搜索“未知”</li>
+    </ul>
+  </li>
+  <li>
+    打开文件管理器 → 下载目录 → 点击 <code>app-universal-release.apk</code> → 安装 → 完成。
+  </li>
+  <li>
+    首次启动按 App 内引导操作：<strong>创建机器人 → 启动</strong>。官方对它的描述就一句“安装 App = 启动机器人”，即它本身就是运行环境，不用连电脑。
+  </li>
+  <li>
+    想让它长期在线，做三件事：把 App 加入<strong>电池优化白名单</strong>、在任务列表里<strong>锁定后台</strong>、关闭系统的自动清理。
+  </li>
+</ol>
+
+<div class="warn">
+  <b>关于这个 App 的说明</b>
+  官网文档里目前没有单独的 ALemonAPP 使用手册（只有首页入口和下载链接）。所以下一节我按实际界面把完整流程走了一遍，界面细节以你手机上的实际显示为准。
+</div>
+
+<h3>手机还是电脑？</h3>
+
+<table>
+  <thead><tr><th style="width:26%">场景</th><th>建议</th></tr></thead>
+  <tbody>
+    <tr><td>只想有个机器人，不写代码</td><td>手机 App，装上就完事，随身带着</td></tr>
+    <tr><td>要长期 24 小时在线</td><td>电脑 / 小主机 / 服务器跑 ALemonX，手机只是当遥控器</td></tr>
+    <tr><td>要改代码、装插件、看日志</td><td>电脑版 ALemonX（有 Agent、PM2、TestOne）</td></tr>
+    <tr><td>手机性能弱或存储紧张</td><td>电脑版，远程用浏览器访问工作台</td></tr>
+  </tbody>
+</table>
+
+<div class="note">
+  <b>iOS 用户</b>
+  官网没有 iOS 客户端。可行的思路是在电脑或服务器上装 ALemonX，然后在 iPhone 浏览器里访问该地址（同一局域网直接访问；外网需自行做安全防护）。这属于替代方案，不是官方 App。
+</div>
+
+<h2 id="s3b"><span class="num">04</span>手机端完整实操：QQ Bot + 大肥鱼插件</h2>
+
+<div class="alert-red">
+  <b>插件状态提示</b>
+  目前「大肥鱼」插件正在优化中。<strong>安装其他插件的教程流程是一样的</strong>——把本节里的「大肥鱼」替换成你要装的插件即可，安装、依赖检查、启用这几步完全通用。
+</div>
+
+<p>上一节是把 App 装到手机上。这一节是装完之后，怎么让机器人真的跑起来：接 QQ 官方机器人、装「大肥鱼」插件、扫码登录、进群验证。跟着截图走一遍，大约 10 分钟。红框就是每步要点的地方，<strong>点图片可以放大看</strong>。</p>
+
+<div class="note">
+  <b>开始之前</b>
+  ① App 已经装好、能正常打开；② 手边有用来扫码授权的 QQ；③ 机器人最终要进群，建议先建一个只有自己的测试群。
+</div>
+
+<div class="step">
+  <div class="step-h"><span class="step-n">1</span>确认运行环境与数据服务</div>
+  <p>打开 App 默认停在「面板」页，先看「运行概览」下面这两项：</p>
+  <ul>
+    <li><strong>运行环境</strong> —— 右边显示「正常」</li>
+    <li><strong>数据服务</strong> —— 右边显示「运行中」，后面的开关是打开的</li>
+  </ul>
+  <p>两项都对了再往下走。数据服务没开，把那个开关拨开，等它变成「运行中」。</p>
+  <img class="shot" src="assets/phone/step01b.png" alt="面板页：运行环境正常，数据服务运行中">
+  <div class="shot-cap">面板页 · 红框里两项都要正常：运行环境「正常」+ 数据服务「运行中」</div>
+</div>
+
+<div class="step">
+  <div class="step-h"><span class="step-n">2</span>选择启动平台：QQ Bot</div>
+  <p>点底部「控制台」，在「机器人运行」卡片里点开「启动平台」，会弹出「选择平台」列表。</p>
+  <p>选 <strong>QQ Bot</strong>（QQ 官方机器人）。它是内置平台，但第一次选要先装一次连接包——关掉选择弹窗后会弹出「需要安装平台：QQ Bot 需要安装 <code>@alemonjs/qq-bot</code>，是否立即安装？」，点<strong>立即安装</strong>。</p>
+  <div class="shots">
+    <img class="shot" src="assets/phone/step02.jpg" alt="控制台：启动平台、启动机器人、在线日志三个入口">
+    <img class="shot" src="assets/phone/step03.jpg" alt="选择平台弹窗里选中 QQ Bot">
+  </div>
+  <div class="shot-cap">左：控制台的机器人运行区　右：选择平台弹窗里选 QQ Bot</div>
+  <img class="shot" src="assets/phone/step02a.jpg" alt="需要安装平台提示，点立即安装 @alemonjs/qq-bot">
+  <div class="shot-cap">点「立即安装」装好 @alemonjs/qq-bot</div>
+  <p>等它装完，启动平台里 QQ Bot 右边显示<strong>「已选」</strong>，就算装好了。</p>
+  <p>别和列表里的 <strong>OneBot</strong> 搞混：OneBot 走 QQ 个人号协议，QQ Bot 才是官方机器人，两者的登录方式完全不同。</p>
+</div>
+
+<div class="step">
+  <div class="step-h"><span class="step-n">3</span>进插件市场，找到大肥鱼</div>
+  <p>回到控制台，在「快捷功能」里点<strong>插件市场</strong>。进去后展开「AI 应用」分组，就能看到<strong>大肥鱼</strong>——它在 QQ 群和私聊里提供受限的 AI 对话，内置大肥鱼人设，仓库是 <code>xiuxianjs/alemonjs-agent-link</code>。</p>
+  <div class="shots">
+    <img class="shot" src="assets/phone/step04.jpg" alt="控制台快捷功能里的插件市场入口">
+    <img class="shot" src="assets/phone/step05.jpg" alt="插件市场 AI 应用分组下的大肥鱼">
+  </div>
+  <div class="shot-cap">左：快捷功能里的「插件市场」　右：AI 应用分组里的「大肥鱼」</div>
+</div>
+
+<div class="step">
+  <div class="step-h"><span class="step-n">4</span>安装大肥鱼插件</div>
+  <p>点进「大肥鱼」详情页，<strong>右上角有一个下载（安装）图标</strong>，点它会弹出「安装背包插件」。</p>
+  <p>弹窗里仓库地址已经自动填好，只要核对三项：<strong>分支 release</strong>（默认值，不要改）、<strong>深度 1</strong>、<strong>强制覆盖关闭</strong>。确认后点底部「安装」，等它拉取完成。</p>
+  <div class="shots">
+    <img class="shot" src="assets/phone/step06.jpg" alt="大肥鱼详情页右上角的安装按钮">
+    <img class="shot" src="assets/phone/step07.jpg" alt="安装背包插件弹窗，分支为 release，底部安装按钮">
+  </div>
+  <div class="shot-cap">左：详情页右上角的安装图标　右：安装弹窗（分支 release / 深度 1 / 强制覆盖关闭）</div>
+  <p>等它拉完会弹出一个「安装完成」的提示，问你要不要去背包插件页看结果，点<strong>前往查看</strong>。</p>
+  <img class="shot" src="assets/phone/step07a.jpg" alt="安装完成提示，可前往背包插件页查看结果">
+  <p>进到<strong>背包插件</strong>页，顶部会出现一条红色的<strong>「待检查依赖」</strong>，点它。</p>
+  <div class="shots">
+    <img class="shot" src="assets/phone/step07b.jpg" alt="背包插件页顶部显示待检查依赖">
+    <img class="shot" src="assets/phone/step07c.jpg" alt="检查并安装依赖弹窗，点开始处理">
+  </div>
+  <div class="shot-cap">左：背包插件页顶部的「待检查依赖」　右：检查并安装依赖 → 点「开始处理」</div>
+  <p>弹窗会提示先停止机器人、再统一安装已登记插件所需的依赖，点<strong>开始处理</strong>，等它跑完即可。</p>
+  <p>依赖装完之后，回到背包插件列表，找到你刚装的那个插件（截图里是 <code>alemonjs-agent-link</code>），点它右边的<strong>「启动」</strong>把它启用。</p>
+  <img class="shot" src="assets/phone/step07d.jpg" alt="背包插件列表，点新装插件右侧的启动按钮">
+  <div class="shot-cap">装完依赖后点新插件右侧的「启动」，把它启用起来</div>
+  <p>只有<strong>手动在插件市场装的插件</strong>需要点这一下，内置插件默认就是启用的，不用管。</p>
+  <p>安装好之后<strong>退出背包插件，回到控制台</strong>。</p>
+  <p>如果这一步弹出「安装失败 · 下载仓库失败（退出码 128）」，先别反复重试——是下载源不通，按后面 <a href="#s3c">App 安装插件错误问题</a> 换源再装即可。</p>
+</div>
+
+<div class="step">
+  <div class="step-h"><span class="step-n">5</span>启动机器人，打开在线日志</div>
+  <p>控制台里点蓝色的<strong>启动机器人</strong>。状态变成「运行中」后，点旁边的<strong>在线日志</strong>。</p>
+  <div class="shots">
+    <img class="shot" src="assets/phone/step08.jpg" alt="控制台点击启动机器人">
+    <img class="shot" src="assets/phone/step09.jpg" alt="启动完成后点击在线日志">
+  </div>
+  <div class="shot-cap">左：点启动机器人　右：启动完成后点在线日志</div>
+  <p>进日志页后把「持续刷新」打开，后面的连接过程全在这里看。</p>
+</div>
+
+<div class="step">
+  <div class="step-h"><span class="step-n">6</span>扫码把机器人连接到 QQ</div>
+  <p>日志里会出现「请扫描二维码完成登录」，下面跟着一条<strong>二维码链接</strong>（<code>https://q.qq.com/qbot/openclaw</code>），点它。</p>
+  <img class="shot" src="assets/phone/step10.jpg" alt="在线日志中的二维码链接">
+  <p>打开「连接到 QQ Bot」页面，点<strong>创建新机器人</strong>。</p>
+  <img class="shot" src="assets/phone/step11.jpg" alt="连接到 QQ Bot 页面，点击创建新机器人">
+  <p>填写机器人名称和简介（随便填，创建后还能改），勾选同意后点<strong>创建机器人</strong>。</p>
+  <img class="shot" src="assets/phone/step12.jpg" alt="创建机器人账号，填写名称和简介">
+  <p>创建完成后<strong>回到控制台 → 关闭机器人 → 再重新点一次启动机器人</strong>，这次会直接弹出二维码。</p>
+  <img class="shot" src="assets/phone/step13.jpg" alt="控制台弹出 QQ Bot 扫码登录二维码">
+  <p>拿手机 QQ 扫这个二维码，在 App 里选中刚创建的机器人，点<strong>连接</strong>。</p>
+  <img class="shot" src="assets/phone/step14.jpg" alt="连接到 QQ Bot 页面选中机器人">
+  <p>弹出「连接到第三方平台」的提示，点<strong>确认</strong>。</p>
+  <img class="shot" src="assets/phone/step15.jpg" alt="连接到第三方平台确认弹窗">
+  <p>然后等日志显示连接成功。连上之后，建一个自己的测试群，把这个机器人拉进去。</p>
+</div>
+
+<div class="branch">
+  <div class="branch-t">个别案例：扫了二维码，机器人却一直没连上</div>
+  <p>回到控制台，在「平台配置」里点 <strong>QQ Bot</strong>（这时应该显示「已配置」）。</p>
+  <img class="shot" src="assets/phone/step16.jpg" alt="控制台平台配置中的 QQ Bot">
+  <p>进入「QQ Bot」参数页，把 <strong>App ID</strong> 和 <strong>App Secret</strong> 填进去，App 会自动保存。</p>
+  <img class="shot" src="assets/phone/step17.jpg" alt="QQ Bot 参数页，填写 App ID 和 App Secret">
+  <p>这两个值去哪找？在 QQ 里按下面五步走：</p>
+  <p><strong>①</strong> 找到你的官方机器人，进主页，点右上角<strong>设置</strong>图标。</p>
+  <img class="shot" src="assets/phone/step18.jpg" alt="QQ 机器人主页右上角的设置入口">
+  <p><strong>②</strong> 点「机器人管理」。</p>
+  <img class="shot" src="assets/phone/step19.jpg" alt="设置页中的机器人管理">
+  <p><strong>③</strong> 点「高级设置」。</p>
+  <img class="shot" src="assets/phone/step20.jpg" alt="机器人管理页中的高级设置">
+  <p><strong>④</strong> 点「设置机器人服务」（显示未连接）。</p>
+  <img class="shot" src="assets/phone/step21.jpg" alt="高级设置中的设置机器人服务，显示未连接">
+  <p><strong>⑤</strong> AppID 和 AppSecret 就在这一页。</p>
+  <img class="shot" src="assets/phone/step22.jpg" alt="连接机器人服务页显示 AppID 和 AppSecret">
+  <div class="warn">
+    <b>注意</b>
+    AppSecret 点「查看」会<strong>重置</strong>，旧密钥立即失效。重置后马上保存好，再复制粘贴到 App 的 QQ Bot 参数里（App 那边会自动保存）。丢了只能再重置一次。
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-h"><span class="step-n">7</span>进群发 /help 验证</div>
+  <p>把机器人拉进你的测试群（自己的群也行），在群里发 <code>/help</code>。</p>
+  <p>收到大肥鱼这张帮助卡片——聊天、记忆、人格、群设置、媒体、额度六个入口——就说明 App → QQ Bot → 大肥鱼整条链路已经通了。</p>
+  <img class="shot wide" src="assets/phone/step23.png" alt="群里发送 /help 后返回的大肥鱼帮助卡片">
+  <div class="shot-cap">群里发 /help 的效果 · 大肥鱼帮助指南</div>
+</div>
+
+<div class="ok">
+  <b>到这一步就全通了</b>
+  之后日常只操心两件事：一是别让系统把 App 杀掉（电池优化白名单 + 锁定后台）；二是额度用完时在 <code>/help</code> 的「额度」里看剩余量和充值入口。
+</div>
+
+<h2 id="s6"><span class="num">05</span>安装云崽 + 连接平台</h2>
+
+<div class="todo">
+  <div class="todo-t">内容待更新</div>
+  <p>这一节正在编写，稍后补齐云崽（Yunzai）的安装流程与平台连接配置。</p>
+  <div class="todo-list">
+    计划包含：<br>
+    · 环境准备与依赖安装<br>
+    · 云崽本体安装步骤<br>
+    · 连接聊天平台与首条消息验证
+  </div>
+</div>
+
+<h2 id="s3c"><span class="num">06</span>App 安装插件错误问题</h2>
+
+<p>装插件时最常见的失败就是下面这个。先对一下现象，对得上再按步骤换源，别反复重试——重试还是同一个源，结果不会变。</p>
+
+<h3>现象：安装失败 · 下载仓库失败（退出码 128）</h3>
+
+<p>点「安装」后弹窗提示「安装失败 · 下载仓库失败。（退出码 128）」，页面右下角还会多出一条失败记录。这不是插件本身的问题，是<strong>下载加速源不通</strong>。</p>
+
+<div class="shots">
+  <img class="shot" src="assets/phone/fix01.jpg" alt="安装失败弹窗：下载仓库失败，退出码 128">
+  <img class="shot" src="assets/phone/fix02.jpg" alt="大肥鱼执行日志显示 git 转发地址无效">
+</div>
+<div class="shot-cap">左：安装失败弹窗　右：执行日志里 <code>info/refs not valid</code>，说明转发地址不是 git 仓库</div>
+
+<h3>解决：换一个能用的下载加速源</h3>
+
+<p><strong>①</strong> 点「面板」左上角的头像，打开侧边菜单。</p>
+<div class="shots">
+  <img class="shot" src="assets/phone/fix03.jpg" alt="面板页左上角的头像">
+  <img class="shot" src="assets/phone/fix04.jpg" alt="侧边菜单里的镜像与代理">
+</div>
+<div class="shot-cap">左：面板左上角的头像　右：菜单里的「镜像与代理」</div>
+
+<p><strong>②</strong> 点「镜像与代理」进到资料设置页，展开<strong>核心镜像</strong>。</p>
+<img class="shot" src="assets/phone/fix05.jpg" alt="资料设置页展开核心镜像">
+
+<p><strong>③</strong> 找到 <strong>GitHub proxy / mirror</strong> 这一组，点右上角的<strong>测速</strong>。</p>
+<img class="shot" src="assets/phone/fix06.jpg" alt="GitHub proxy mirror 列表与测速按钮">
+
+<p><strong>④</strong> 测速完每个源后面会显示毫秒数，<strong>有数字的就是通的</strong>。挑一个延迟低的选中（示例里选的是 gh-proxy.com，2965ms）。</p>
+
+<p><strong>⑤</strong> 点右上角<strong>保存</strong>，然后回插件市场重新点一次安装。</p>
+<img class="shot" src="assets/phone/fix07.jpg" alt="测速结果显示 2965ms，右上角保存按钮">
+
+<div class="warn">
+  <b>别选这个源</b>
+  <code>ghproxy.link</code> 目前是<strong>错误的加速源</strong>，选中它就会重现上面的 128 报错。这个源后续会从列表里去掉，现在先避开它。
+</div>
+<img class="shot" src="assets/phone/fix08.jpg" alt="列表中错误的加速源 ghproxy.link">
+
+<h2 id="s3d"><span class="num">07</span>官方机器人扫码失效错误</h2>
+
+<p>扫码之后 QQ 提示二维码失效，或者 App 里一直转圈连不上，基本都是本地缓存的会话文件坏了。清掉它，改用手动配置，再重新授权一次就好。</p>
+
+<h3>现象</h3>
+
+<p>控制台弹出「QQ Bot 扫码登录」的二维码，手机 QQ 扫完却跳到「二维码失效 · 请刷新二维码后重新扫码」；有时平台配置那边已经显示「已配置」，机器人还是连不上。</p>
+
+<div class="shots">
+  <img class="shot" src="assets/phone/qr01.jpg" alt="控制台 QQ Bot 扫码登录弹窗，平台显示已配置">
+  <img class="shot" src="assets/phone/qr02.jpg" alt="QQ 端提示二维码失效，请刷新二维码后重新扫码">
+</div>
+<div class="shot-cap">左：控制台弹出的扫码登录　右：QQ 端提示二维码失效</div>
+
+<h3>解决：删掉会话缓存，改手动配置后重新授权</h3>
+
+<p><strong>①</strong> 点「面板」左上角的头像，弹出设置菜单。</p>
+<img class="shot" src="assets/phone/qr03.jpg" alt="面板左上角头像打开的设置菜单">
+
+<p><strong>②</strong> 点「文件管理」，进到项目的 <code>alemonb</code> 目录，找到并点开 <code>.data</code>。</p>
+<img class="shot" src="assets/phone/qr04.jpg" alt="文件管理里 alemonb 目录，.data 文件夹">
+
+<p><strong>③</strong> 里面只有一个 <code>qq-bot</code>，点进去。</p>
+<img class="shot" src="assets/phone/qr05.jpg" alt=".data 目录里的 qq-bot 文件夹">
+
+<p><strong>④</strong> 再点 <code>sessions</code>。</p>
+<img class="shot" src="assets/phone/qr06.jpg" alt="qq-bot 目录里的 sessions 文件夹">
+
+<p><strong>⑤</strong> 把这里面的 <code>.json</code> 文件删掉——这就是失效的那条会话记录。</p>
+<img class="shot" src="assets/phone/qr07.jpg" alt="sessions 目录里的 json 会话文件">
+
+<p><strong>⑥</strong> 回到平台配置，按 <a href="#s3b">第 04 章</a>「个别案例」里的手动配置步骤，把 <strong>App ID</strong> 和 <strong>App Secret</strong> 填好，然后重新启动机器人。</p>
+
+<p><strong>⑦</strong> 连上之后，在群里或私聊给机器人发一条 <code>/我是主人</code>，重新完成主人授权。</p>
+
+<div class="ok">
+  <b>这个错误会反复出现的场景</b>
+  换了机器人、改过 App Secret、或者在多个设备上登录同一个机器人时，旧的 sessions 记录就会失效。按上面删掉重新授权即可，不用重装。
+</div>
+
+<h2 id="s3e"><span class="num">08</span>支持平台目录</h2>
+
+<p>资源网里的<strong>连接包</strong>就是平台适配层，想接哪个平台就装对应的包，再在「启动平台」里选它。当前共 <strong>33 个连接包</strong>（统计于 2026-10-30），下面按类别列全，新增和版本状态以<a href="https://open.alemonjs.com/" target="_blank" rel="noopener">资源网</a>为准。</p>
+
+<h3>国内常用平台</h3>
+<table>
+  <thead>
+    <tr><th style="width:24%">平台</th><th style="width:31%">连接包</th><th>说明</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>QQ（官方机器人）</td><td><code>@alemonjs/qq-bot</code></td><td>走 QQ 开放平台，本教程手机版用的就是它</td></tr>
+    <tr><td>QQ（ICQQ）</td><td><code>@alemonjs/icqq</code></td><td>第三方协议</td></tr>
+    <tr><td>QQ（旧包）</td><td><code>@alemonjs/qq</code></td><td>官方标注“请改用 OneBot”</td></tr>
+    <tr><td>QQ 群机器人（旧包）</td><td><code>@alemonjs/qq-group-bot</code></td><td>官方标注改用 qq-bot</td></tr>
+    <tr><td>QQ 频道机器人（旧包）</td><td><code>@alemonjs/qq-guild-bot</code></td><td>官方标注改用 qq-bot</td></tr>
+    <tr><td>微信</td><td><code>@alemonjs/wechat-clawbot</code></td><td>wechat claw 通道</td></tr>
+    <tr><td>微信（第三方）</td><td><code>@alemonjs/wechat</code></td><td>第三方协议</td></tr>
+    <tr><td>微信客服</td><td><code>@alemonjs/wechat-kf</code></td><td>微信客服通道</td></tr>
+    <tr><td>微信公众号</td><td><code>@alemonjs/wechat-official</code></td><td>公众号消息</td></tr>
+    <tr><td>企业微信</td><td><code>@alemonjs/wecom</code></td><td>企业微信机器人</td></tr>
+    <tr><td>抖音（桌面）</td><td><code>@alemonjs/douyin</code></td><td>抖音桌面端</td></tr>
+    <tr><td>抖音（机器人）</td><td><code>@alemonjs/douyinbot</code></td><td>抖音机器人</td></tr>
+    <tr><td>钉钉</td><td><code>@alemonjs/dingtalk</code></td><td></td></tr>
+    <tr><td>飞书 / Lark</td><td><code>@alemonjs/feishu</code></td><td></td></tr>
+    <tr><td>KOOK</td><td><code>@alemonjs/kook</code></td><td></td></tr>
+    <tr><td>黑盒语音</td><td><code>@alemonjs/heybox</code></td><td></td></tr>
+    <tr><td>Bubble</td><td><code>@alemonjs/bubble</code></td><td></td></tr>
+  </tbody>
+</table>
+
+<h3>国际与协作平台</h3>
+<table>
+  <thead>
+    <tr><th style="width:24%">平台</th><th style="width:31%">连接包</th><th>说明</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Discord</td><td><code>@alemonjs/discord</code></td><td></td></tr>
+    <tr><td>Telegram</td><td><code>@alemonjs/telegram</code></td><td></td></tr>
+    <tr><td>Slack</td><td><code>@alemonjs/slack</code></td><td></td></tr>
+    <tr><td>Microsoft Teams</td><td><code>@alemonjs/teams</code></td><td></td></tr>
+    <tr><td>Google Chat</td><td><code>@alemonjs/google-chat</code></td><td></td></tr>
+    <tr><td>Mattermost</td><td><code>@alemonjs/mattermost</code></td><td></td></tr>
+    <tr><td>Matrix</td><td><code>@alemonjs/matrix</code></td><td></td></tr>
+    <tr><td>Zulip</td><td><code>@alemonjs/zulip</code></td><td></td></tr>
+    <tr><td>IRC</td><td><code>@alemonjs/irc</code></td><td>IRCv3</td></tr>
+    <tr><td>LINE</td><td><code>@alemonjs/line</code></td><td></td></tr>
+    <tr><td>Twitch</td><td><code>@alemonjs/twitch</code></td><td></td></tr>
+    <tr><td>WhatsApp</td><td><code>@alemonjs/whatsapp</code></td><td>Business Cloud API</td></tr>
+    <tr><td>Instagram</td><td><code>@alemonjs/instagram</code></td><td>Instagram Messaging</td></tr>
+    <tr><td>Facebook Messenger</td><td><code>@alemonjs/messenger</code></td><td></td></tr>
+  </tbody>
+</table>
+
+<h3>通用协议</h3>
+<table>
+  <thead>
+    <tr><th style="width:24%">平台</th><th style="width:31%">连接包</th><th>说明</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>OneBot</td><td><code>@alemonjs/onebot</code></td><td>V11 &amp; V12 通用协议</td></tr>
+    <tr><td>Milky</td><td><code>@alemonjs/milky</code></td><td>Milky 协议</td></tr>
+  </tbody>
+</table>
+
+<div class="warn">
+  <b>合规与风险</b>
+  QQ / 微信走官方机器人通道（如 QQ 开放平台的 qq-bot）需要申请并审核；走第三方协议账号有<strong>被风控或封号的风险</strong>，官网原文给的也是“请谨慎使用”。日常使用优先官方通道。
+</div>
+
+<div class="note">
+  <b>装上之后在哪选平台</b>
+  手机版：控制台 → 「启动平台」里选，内置平台（如 QQ Bot）选中即生效，第三方包要先在插件市场装。电脑版：改项目根目录 <code>alemon.config.yaml</code> 里的 <code>login</code> 字段，或启动时加参数 <code>node index.js --login discord</code>。
+</div>
+
+<h2 id="s3"><span class="num">09</span>装完之后：连平台、跑起来</h2>
+
+<p>两种外壳运行的是同一套框架，所以配置方式通用。</p>
+
+<p>能连哪些聊天平台，单独列在上一节 <a href="#s3e">支持平台目录</a> 里，配之前先对一下有没有你要的平台。</p>
+
+<h3>配置文件 alemon.config.yaml</h3>
+
+<p>放在项目根目录，字段全是可选的，用哪个写哪个。最常改的几项：</p>
+
+<div class="codewrap">
+<pre><code>port: 17117            # CBP 服务器端口（框架与平台适配层通信）
+serverPort: 18110      # 应用 HTTP 服务端口（要用网页/接口时才设）
+input: 'lib/index.js'  # 入口文件
+login: 'discord'       # 登录的平台标识
+
+master_id:             # 主人权限（按用户 ID）
+  '1715713638': true
+master_key:            # 主人权限（按用户 Key）
+  '123456': true
+
+apps:                  # 启用模块
+  'alemonjs-openai': true</code></pre>
+<button class="copy">复制</button>
+</div>
+
+<p>启动时也能用快捷参数覆盖，例如 <code>node index.js --login discord --port 8080</code>。</p>
+
+<h3>先在本地测，别急着登平台</h3>
+
+<p>装 VS Code 插件 <a href="https://marketplace.visualstudio.com/items?itemName=lemonadex.alemonjs-testone" target="_blank" rel="noopener">ALemonJS TestOne</a>，打开本地测试环境就能发指令、看消息格式和事件日志。ALemonX 的“测试”页也是这个用途——改完代码先在这里验证，再去连真实账号。</p>
+
+<h3>纯开发者路线（不用 ALemonX）</h3>
+
+<p>需要 Node.js + Yarn 环境：</p>
+
+<div class="codewrap">
+<pre><code>npm create alemonjs@latest --yes
+cd alemonjs
+yarn install
+yarn dev</code></pre>
+<button class="copy">复制</button>
+</div>
+
+<p>或者手工搭：<code>npm install alemonjs</code>，在 <code>package.json</code> 里设 <code>"type": "module"</code>，建 <code>index.js</code> 写 <code>import { start } from 'alemonjs'; start()</code>，然后 <code>node index.js</code>。</p>
+
+<h2 id="s7"><span class="num">10</span>常见问题</h2>
+
+<p>这两件事问得最多：机器人为什么不吭声，以及 AI 插件的密钥从哪来。图里已经把步骤标好了，照着点就行。安装类的报错看下一节。</p>
+
+<h3 id="s7a">机器人收不到群消息？四步开启全量权限</h3>
+
+<p>机器人进群后默认只能看到 @ 它的消息。想让它读全群上下文、能主动发言，需要在手机 QQ 里给机器人开权限：</p>
+
+<img class="shot full" src="assets/phone/faq01.jpg" alt="四步开启全量权限：呼唤并点击头像、个人中心右上角设置、开启主动在群聊内发言、选择获取群内全部消息">
+<div class="shot-cap">① 群里 @ 它并点它头像 → ② 个人中心右上角打设置 → ③ 打开「主动在群聊内发言」 → ④ 选「获取群内全部消息」</div>
+
+<h3 id="s7b">要用 AI 插件？四步创建 DeepSeek API Key</h3>
+
+<p>大肥鱼这类 AI 插件要模型密钥，官方不代你出，得自己去 DeepSeek 开放平台创建一把填进去：</p>
+
+<img class="shot full" src="assets/phone/faq02.jpg" alt="四步创建 DeepSeek API Key：登录开放平台、进入 API keys 页面、创建 API key、保存密钥">
+<div class="shot-cap">① 登录 DeepSeek 开放平台 → ② 进「API keys」 → ③ 点「创建 API key」 → ④ 复制并保存</div>
+
+<div class="warn">
+  <b>密钥只显示一次</b>
+  API Key 只在创建成功那一刻可见，关掉页面就再也看不到，只能重新建一把。复制后存到安全的地方，<strong>别直接贴在群里或截图发出去</strong>。
+</div>
+
+<h3 id="s7c">反馈群号</h3>
+
+<p>教程没覆盖到的问题、插件用着不对劲，可以进对应的群直接问：</p>
+
+<table>
+  <thead><tr><th style="width:42%">版本</th><th>QQ 群号</th></tr></thead>
+  <tbody>
+    <tr><td>手机版 ALemonAPP</td><td><code>1087783004</code></td></tr>
+    <tr><td>电脑版 ALemonX</td><td><code>617703908</code></td></tr>
+  </tbody>
+</table>
+
+<p>进群报问题时带上“在用安装教程”，把报错截图和卡住的步骤一起发出来，会更快有人接。</p>
+
+<h2 id="s4"><span class="num">11</span>常见问题排查</h2>
+
+<table>
+  <thead><tr><th style="width:34%">现象</th><th>处理</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>PowerShell 脚本卡住或报网络错误</td>
+      <td>换手动压缩包（方式 B），或用 <code>download.alemonjs.com</code> 代理地址</td>
+    </tr>
+    <tr>
+      <td>脚本报“禁止运行脚本”</td>
+      <td>先执行 <code>Set-ExecutionPolicy -Scope Process Bypass</code></td>
+    </tr>
+    <tr>
+      <td><code>alx.exe</code> 被杀毒软件删掉</td>
+      <td>加信任 / 排除项，重新解压</td>
+    </tr>
+    <tr>
+      <td>浏览器打不开 17390</td>
+      <td>确认程序还在运行；跑 <code>alx doctor</code>；端口被占就 <code>alx --port 17391</code>；服务版还要 <code>alx status</code></td>
+    </tr>
+    <tr>
+      <td>依赖装不上 / 一直转圈</td>
+      <td>运行页点“升级 / 重装依赖”；国内可给 Yarn 配镜像</td>
+    </tr>
+    <tr>
+      <td>PM2 后台启动失败</td>
+      <td>PM2 首次使用才安装，装到 <code>workspace/packages</code>，确保该目录可写</td>
+    </tr>
+    <tr>
+      <td>移过程序目录后后台服务异常</td>
+      <td>重新执行 <code>alx install --port 17390 --workspace &lt;新路径&gt;</code></td>
+    </tr>
+    <tr>
+      <td>APK 提示“应用未安装 / 解析包出错”</td>
+      <td>多半是没下完或空间不足：重新下载完整 560 MB 文件，清出 1.5 GB 以上空间</td>
+    </tr>
+    <tr>
+      <td>手机 App 夜间被系统杀掉</td>
+      <td>电池优化白名单 + 锁定后台 + 关闭自动清理；长期在线建议换电脑跑</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="s5"><span class="num">12</span>链接与命令速查</h2>
+
+<div class="card">
+  <p style="margin-top:0"><strong>下载</strong></p>
+  <ul style="margin-bottom:0">
+    <li>电脑版 ALemonX（Releases）：<a href="https://github.com/lemonade-lab/alemonx/releases" target="_blank" rel="noopener">github.com/lemonade-lab/alemonx/releases</a></li>
+    <li>国内代理：<code>https://download.alemonjs.com/application/alemonx/{版本}/{包名}</code></li>
+    <li>手机 App：<a href="https://download.alemonjs.com/application/alemonapp/app-universal-release.apk" target="_blank" rel="noopener">app-universal-release.apk</a></li>
+    <li>测试插件：<a href="https://marketplace.visualstudio.com/items?itemName=lemonadex.alemonjs-testone" target="_blank" rel="noopener">ALemonJS TestOne</a></li>
+  </ul>
+</div>
+
+<div class="card">
+  <p style="margin-top:0"><strong>常用命令</strong></p>
+  <div class="codewrap" style="margin-bottom:0">
+<pre><code>alx                     # 启动工作台（默认 http://127.0.0.1:17390）
+alx --host 127.0.0.1    # 只允许本机访问
+alx --port 17391        # 换端口
+alx doctor              # 一键诊断
+alx logs --follow       # 实时日志
+alx update              # 更新程序</code></pre>
+<button class="copy">复制</button>
+  </div>
+</div>
+
+<div class="card">
+  <p style="margin-top:0"><strong>端口别搞混</strong></p>
+  <table style="margin-bottom:0">
+    <tbody>
+      <tr><td style="width:30%"><code>17390</code></td><td>ALemonX 工作台（浏览器访问的那个）</td></tr>
+      <tr><td><code>17117</code></td><td>机器人的 CBP 通信端口</td></tr>
+      <tr><td><code>18110</code></td><td>应用 HTTP 服务端口（可选）</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<footer>
+  本教程依据 alemonjs.com 官网文档整理，页面结构与参数可能随版本变化，实际操作以官网最新文档和程序内引导为准。
+  遇到文档未覆盖的情况，可到 <a href="https://github.com/lemonade-lab/alemonx/discussions" target="_blank" rel="noopener">ALemonX Discussions</a> 或官网首页的 QQ 群入口反馈。
+</footer>
+
+</main>
+</div>
+
+<script>
+  document.querySelectorAll('.copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var pre = btn.parentElement.querySelector('pre');
+      var text = pre.innerText;
+      var done = function () {
+        var old = btn.textContent;
+        btn.textContent = '已复制';
+        setTimeout(function () { btn.textContent = old; }, 1200);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function () { fallback(text, done); });
+      } else {
+        fallback(text, done);
+      }
+    });
+  });
+
+  var sideLinks = Array.prototype.slice.call(document.querySelectorAll('.side-nav a'));
+  var sideTargets = sideLinks.map(function (a) {
+    return document.querySelector(a.getAttribute('href'));
+  });
+  var sideEl = document.querySelector('.side');
+  var sideMask = document.querySelector('.side-mask');
+  var sideToggle = document.querySelector('.side-toggle');
+
+  function markActive() {
+    var y = window.scrollY + 160;
+    var idx = 0;
+    for (var i = 0; i < sideTargets.length; i++) {
+      if (sideTargets[i] && sideTargets[i].offsetTop <= y) idx = i;
+    }
+    sideLinks.forEach(function (a, k) { a.classList.toggle('on', k === idx); });
+  }
+
+  function closeSide() {
+    sideEl.classList.remove('on');
+    sideMask.classList.remove('on');
+  }
+
+  window.addEventListener('scroll', markActive, { passive: true });
+  window.addEventListener('resize', markActive);
+  markActive();
+
+  sideToggle.addEventListener('click', function () {
+    sideEl.classList.toggle('on');
+    sideMask.classList.toggle('on');
+  });
+  sideMask.addEventListener('click', closeSide);
+  sideLinks.forEach(function (a) { a.addEventListener('click', closeSide); });
+
+  var lb = document.createElement('div');
+  lb.className = 'lb';
+  var lbImg = document.createElement('img');
+  lb.appendChild(lbImg);
+  document.body.appendChild(lb);
+  document.querySelectorAll('.shot').forEach(function (img) {
+    img.addEventListener('click', function () {
+      lbImg.src = img.getAttribute('src');
+      lb.classList.add('on');
+    });
+  });
+  lb.addEventListener('click', function () { lb.classList.remove('on'); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') lb.classList.remove('on');
+  });
+
+  function fallback(text, done) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+</script>
+</body>
+</html>
