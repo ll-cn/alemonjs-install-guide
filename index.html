@@ -628,9 +628,6 @@
 
 <p>同一页 Releases 里，<code>alx-</code> 开头的才是命令行版。别下成 <code>alemonx-desktop-</code>，那两个装法不一样。</p>
 
-<img class="shot" src="assets/phone/desktop-downloads.png" alt="GitHub Releases 的 Assets 列表，包含 alemonx-desktop 系列与 alx 系列两套包">
-<p class="shot-cap">Assets 列表上半部分是 <code>alemonx-desktop-*</code>（桌面版），下半部分是 <code>alx-*</code>（命令行版）</p>
-
 <ol class="steps">
   <li>
     按你的系统挑包：
@@ -725,64 +722,117 @@
   新版镜像的数据目录从 <code>/data</code> 改成了 <code>/root</code>。如果你之前用过旧版 compose，把 <code>./data:/data</code> 换成 <code>./data:/root</code>，否则容器重建后项目数据会“丢失”（实际还在宿主机上，只是没挂进去）。
 </div>
 
-<h3>首次启动与界面</h3>
+<h3>首次启动：引导页选目标</h3>
+
+<p>桌面版启动后直接进引导页；命令行版则是终端打印地址（默认 <strong><code>http://127.0.0.1:17390</code></strong>），浏览器打开同一个界面。</p>
+
+<p>首次进入会看到「<strong>你现在想做什么？</strong>」，三个入口：</p>
+
+<ul>
+  <li><strong>部署</strong> —— 部署源码版、手机版或 Web 版机器人。想安装已有的机器人选这个。</li>
+  <li><strong>开发</strong> —— 按需选择并创建 AlemonJS 开发模板，会引导检查环境、填写项目名称。想编写自己的指令选这个。</li>
+  <li><strong>管理</strong> —— 已有可用项目时进入管理面板。</li>
+</ul>
+
+<p>选完只会展示必要的步骤，并在需要时检查你的环境。</p>
+
+<img class="shot wide" src="assets/phone/choose-goal.webp" alt="ALemonX Desktop 首次引导：部署、开发、管理三个入口，图中框出开发">
+<p class="shot-cap">首次引导页 · 来源：alemonjs.com 官方文档</p>
+
+<h3>创建项目 / 导入已有项目</h3>
+
+<p>在左侧点<strong>主页</strong>。空工作台会显示「开始管理你的机器人」，可以直接挑项目来源：</p>
+
+<ul>
+  <li><strong>添加本地目录</strong> —— 选择包含 <code>package.json</code> 的项目根目录，点「添加」。</li>
+  <li><strong>从 Git 克隆</strong> —— 填仓库地址、选保存位置再克隆。私有仓库需要访问权限。</li>
+  <li><strong>立即全新创建</strong> —— 打开创建引导，按步骤选目标。</li>
+</ul>
+
+<p>列表里已有项目时，用「机器人」标题旁的<strong>添加本地机器人目录</strong>和<strong>从 Git 克隆机器人</strong>两个图标继续添加。</p>
+
+<img class="shot wide" src="assets/phone/import-project.webp" alt="桌面工作台空状态，提供立即全新创建、添加本地目录和从 Git 克隆三个入口">
+<p class="shot-cap">空工作台的项目来源入口 · 来源：alemonjs.com 官方文档</p>
+
+<p><strong>跟着引导创建开发项目</strong>：选「开发」进到「检查运行环境」，按需要选 <strong>Node.js 22 LTS</strong> 或 <strong>Bun</strong>，确认「必需工具」每项都显示<strong>已就绪</strong>后点「继续」。再填项目名称和保存位置，选完开发语言、包管理器，点「确认创建项目」。</p>
+
+<img class="shot wide" src="assets/phone/check-environment.webp" alt="桌面版环境检查页，Node.js 与 Git 均显示已就绪">
+<p class="shot-cap">环境检查：必备工具全部「已就绪」才能继续 · 来源：alemonjs.com 官方文档</p>
+
+<p>创建或导入成功后，项目出现在左侧「机器人」列表。点开核对名称和路径，再去<strong>配置</strong>填参数。</p>
+
+<h3>运行与日志</h3>
 
 <ol class="steps">
   <li>
-    启动后终端会打印访问地址，默认是 <strong><code>http://127.0.0.1:17390</code></strong>。浏览器打开它。
+    左侧列表选中项目，点右侧导航的<strong>「运行」</strong>。
   </li>
   <li>
-    首次进入会看到引导页「<strong>你现在想做什么？</strong>」，三个入口按目的选：
-    <ul>
-      <li><strong>部署</strong> —— 部署源码版、手机版或 Web 版机器人。只想把机器人跑起来就选这个。</li>
-      <li><strong>开发</strong> —— 按需选择并创建 AlemonJS 开发模板，会引导你检查环境、填写项目名称。要自己写指令选这个。</li>
-      <li><strong>管理</strong> —— 已经有可用项目时进入管理面板。</li>
-    </ul>
-    选完只会展示必要的步骤，并在需要时检查你的环境。
+    看页首的项目名称和<strong>「依赖」状态</strong>。缺依赖时点「控制」查看依赖操作，或用「一键升级」补齐。
   </li>
   <li>
-    已有现成项目的话，在<strong>管理</strong>页选「添加本地目录」或「从 Git 克隆」，不用重新创建。
+    在「前台运行」一行点<strong>「启动前台」</strong>，按弹窗确认。需要登录时按连接平台配置。
+  </li>
+  <li>
+    点<strong>「日志」</strong>打开独立窗口，顶部是本次运行状态，下方是输出。启动失败时先记下<strong>第一处错误及其前后日志</strong>，再检查依赖、端口或运行配置。
+  </li>
+  <li>
+    调试完回运行页点<strong>「停止运行」</strong>结束。
   </li>
 </ol>
 
-<img class="shot full" src="assets/phone/desktop01.png" alt="ALemonX Desktop 引导页：你现在想做什么，部署 / 开发 / 管理三入口，下方为运行页启动前台">
-<p class="shot-cap">引导页选目标 → 项目进入左侧列表 → 点「运行」→ 在「前台运行」点「启动前台」</p>
+<img class="shot wide" src="assets/phone/run-project.webp" alt="hello-demo 运行页，框出右侧运行入口与前台运行区的日志和启动前台按钮">
+<p class="shot-cap">运行页：右侧「运行」，前台运行一行「启动前台」· 来源：alemonjs.com 官方文档</p>
 
-<ol class="steps" start="5">
-  <li>
-    项目出现在左侧列表后，<strong>点项目名称，再点右侧的「运行」</strong>。
-  </li>
-  <li>
-    运行页先看首页的项目名称和<strong>依赖状态</strong>：显示「已安装」说明依赖没问题；不是的话点「控制 → 一键升级」补齐。
-  </li>
-  <li>
-    在<strong>前台运行</strong>那一行点「启动前台」，按弹窗确认。前台运行会直接启动机器人，方便查看输出。
-  </li>
-  <li>
-    需要配置平台时，按<strong>连接平台</strong>填写项目对应的配置。
-  </li>
-  <li>
-    想让它关掉窗口也继续跑，用下面的<strong>后台运行 → 注册</strong>（走 PM2）。如果提示「未能获取 PM2 进程」，在工作台安装后再注册。
-  </li>
-</ol>
+<img class="shot wide" src="assets/phone/foreground-log.webp" alt="桌面版前台日志窗口，顶部为运行状态，右侧可筛选或刷新">
+<p class="shot-cap">前台日志窗口：顶部状态，右侧筛选/刷新 · 来源：alemonjs.com 官方文档</p>
+
+<p><strong>注册后台运行</strong>：需要持续运行时，先在运行页找到「后台运行」区块。确认前台调试已经结束，再点<strong>「注册」</strong>，按弹窗配置 PM2 服务。注册后在同一区域看进程状态和日志。如果提示「未能获取 PM2 进程」，说明 PM2 还没装，在工作台安装后再注册。</p>
+
+<h3>机器人配置</h3>
+
+<p>选中机器人，点右侧<strong>配置 → 表单 → 常规运行</strong>。这里能看到运行端口、应用端口、入口文件和登录连接，<strong>改完自动保存</strong>。</p>
+
+<img class="shot wide" src="assets/phone/config-form.webp" alt="机器人配置页框出配置入口和运行端口，示例运行端口 48173">
+<p class="shot-cap">配置 → 表单 → 常规运行 · 来源：alemonjs.com 官方文档</p>
+
+<p>想直接改文本，点<strong>「文本」</strong>切到 <code>alemon.config.yaml</code>，刚才的运行端口对应 <code>port</code> 字段。两种方式改的是同一个文件，在表单里改会自动同步到 YAML。</p>
+
+<img class="shot wide" src="assets/phone/config-yaml.webp" alt="文本编辑页显示 port: 48173，文本切换按钮已框出">
+<p class="shot-cap">文本视图里的 alemond.config.yaml · 来源：alemonjs.com 官方文档</p>
+
+<h3>本地测试：不用登平台也能验证</h3>
+
+<p>选中机器人，点右侧导航下方的<strong>「测试」</strong>。弹出「配置服务端口」时填一个空闲端口，点<strong>「启动测试」</strong>。测试台打开后，左下角显示<strong>已连接</strong>。</p>
+
+<img class="shot wide" src="assets/phone/test-entry.webp" alt="机器人右侧导航底部的测试入口">
+<p class="shot-cap">右侧导航底部的「测试」入口 · 来源：alemonjs.com 官方文档</p>
+
+<p>点聊天输入框，输入项目已有的指令按 Enter。比如发 <code>/hello</code> 收到 <code>Hello!</code>，就说明本地链路通了。结束测试回工作台点<strong>运行 → 停止运行</strong>，测试进程会退出。</p>
+
+<img class="shot wide" src="assets/phone/test-reply.webp" alt="测试台聊天区显示发送的 /hello 和收到的 Hello! 回复">
+<p class="shot-cap">测试台里发送 /hello 收到 Hello! · 来源：alemonjs.com 官方文档</p>
 
 <div class="note">
   <b>右侧导航栏</b>
   运行页右侧还有「配置 / 背包 / 插件 / 连接」几个入口，底部是「应用 / 测试 / 聊天 / 运维」。「背包」就是已装插件列表，「连接」对应平台配置，和手机版 App 的位置一一对应。
 </div>
 
-<p>目录约定（大概知道东西放哪就行）：</p>
+<p>工作区目录约定（大概知道东西放哪就行）：</p>
 
 <div class="codewrap">
-<pre><code>workspace/            统一工作区（默认在程序运行目录下）
+<pre><code>workspace/            统一工作区
 ├── templates/        项目模板（首次启动从内嵌模板生成，可改）
 ├── packages/         工具目录（Yarn 副本，PM2 首次使用时装到这里）
-└── bots/             新建机器人的默认落点
-plugins/              系统插件目录，拖进去自动加载</code></pre>
+├── bots/             机器人项目（创建/导入的都在这）
+├── plugins/          系统插件（装到这里）
+└── store/            插件持久数据（按插件 ID 分目录）</code></pre>
 <button class="copy">复制</button>
 </div>
 
 <h3>让它常驻后台<span class="tag">alx 命令</span></h3>
+
+<p>用桌面版的话，直接在上面「运行与日志」里点「后台运行 → 注册」即可，不用敲命令。命令行版按下面的做法：</p>
 
 <div class="codewrap">
 <pre><code>alx install --port 17390 --workspace D:\ALemonX\workspace   # 注册后台服务
@@ -792,10 +842,34 @@ alx logs --lines 200 --follow   # 跟踪日志
 alx restart        # 重启
 alx stop           # 停止
 alx doctor         # 服务 / 健康 / 开发环境一次诊断
+alx health         # 检查本机 HTTP 健康状态
 alx update         # 检查并更新 alx
 alx open           # 直接打开工作台地址</code></pre>
 <button class="copy">复制</button>
 </div>
+
+<p><strong>程序移动或工作区变了</strong>之后，要重新执行一次 <code>alx install</code>，让后台服务指向当前位置，否则会启动失败。</p>
+
+<h3>alx 完整命令参考</h3>
+
+<table>
+  <thead><tr><th style="width:44%">命令</th><th>作用</th></tr></thead>
+  <tbody>
+    <tr><td><code>alx [serve] --port 17390</code></td><td>启动工作台</td></tr>
+    <tr><td><code>alx open</code></td><td>打开工作台地址</td></tr>
+    <tr><td><code>alx install / start / stop / restart</code></td><td>管理后台服务</td></tr>
+    <tr><td><code>alx status</code></td><td>查看后台服务状态</td></tr>
+    <tr><td><code>alx health</code></td><td>检查本机 HTTP 健康状态</td></tr>
+    <tr><td><code>alx doctor</code></td><td>汇总服务、健康和开发环境诊断</td></tr>
+    <tr><td><code>alx logs</code></td><td>查看后台服务日志</td></tr>
+    <tr><td><code>alx update</code></td><td>检查并更新 alx</td></tr>
+    <tr><td><code>alx plugin list</code></td><td>列出系统插件</td></tr>
+    <tr><td><code>alx auth status</code></td><td>查看本机认证状态</td></tr>
+    <tr><td><code>alx mcp</code></td><td>启动 stdio MCP 服务</td></tr>
+  </tbody>
+</table>
+
+<p>发布用：<code>alx --cwd /项目目录 npm publish</code> 发 npm 包；<code>alx --cwd /项目目录 git publish --yes</code> 打 GitHub Release 标签。</p>
 
 <div class="warn">
   <b>安全提醒（重要）</b>
