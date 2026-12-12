@@ -600,14 +600,18 @@
         <tr><td>Windows 32 位</td><td><code>alx-windows-386.zip</code></td></tr>
         <tr><td>macOS Apple 芯片（M 系列）</td><td><code>alx-darwin-arm64.zip</code></td></tr>
         <tr><td>macOS Intel</td><td><code>alx-darwin-amd64.zip</code></td></tr>
-        <tr><td>Linux x64 / ARM64 / ARMv7</td><td><code>alx-linux-amd64.zip</code> 等</td></tr>
+        <tr><td>Linux x64</td><td><code>alx-linux-amd64.zip</code></td></tr>
+        <tr><td>Linux ARM64 / ARMv7</td><td><code>alx-linux-arm64.zip</code> / <code>alx-linux-armv7.zip</code></td></tr>
+        <tr><td>Linux 32 位 x86</td><td><code>alx-linux-386.zip</code></td></tr>
+        <tr><td>Linux ppc64le / s390x / riscv64</td><td>对应的 <code>alx-linux-&lt;架构&gt;.zip</code></td></tr>
+        <tr><td>FreeBSD x64 / ARM64</td><td>对应的 <code>alx-freebsd-&lt;架构&gt;.zip</code></td></tr>
       </tbody>
     </table>
   </li>
   <li>
-    下载慢就走官网代理，把 <code>{版本}</code> 和 <code>{包名}</code> 换成实际值（版本号以 Releases 页最新为准，下例是 v0.2.19）：
+    下载慢就走官网代理，把 <code>{版本}</code> 和 <code>{包名}</code> 换成实际值（版本号以 Releases 页最新为准，下例是 v0.3.12）：
     <div class="codewrap">
-<pre><code>https://download.alemonjs.com/application/alemonx/v0.2.19/alx-windows-amd64.zip</code></pre>
+<pre><code>https://download.alemonjs.com/application/alemonx/v0.3.12/alx-windows-amd64.zip</code></pre>
 <button class="copy">复制</button>
 </div>
     也可以给 GitHub 地址加镜像前缀：<code>https://ghfast.top/</code> + 原始下载链接。
@@ -638,24 +642,27 @@
 <div class="codewrap">
 <pre><code>services:
   alx:
-    image: ccr.ccs.tencentyun.com/ningmengchongshui/alemonx:latest
-    container_name: alx
+    image: ${ALX_IMAGE:-ccr.ccs.tencentyun.com/ningmengchongshui/alemonx}
+    container_name: ${ALX_CONTAINER_NAME:-alx}
     restart: unless-stopped
     ports:
-      - '17390:17390'
+      - '${ALX_PORT:-17390}:17390'
     environment:
-      TZ: Asia/Shanghai
-      HOME: /data
-      XDG_CONFIG_HOME: /data/config
-      XDG_CACHE_HOME: /data/cache
-      ALX_DEPLOYMENT: production
+      TZ: ${TZ:-Asia/Shanghai}
+      HOME: /root
+      XDG_CONFIG_HOME: /root/config
+      XDG_CACHE_HOME: /root/cache
+      ALX_DEPLOYMENT: ${ALX_DEPLOYMENT:-production}
       ALX_OPS_STORAGE: sqlite
       ALX_CONTAINER: '1'
       ALX_WORKSPACE: /app/workspace
       ALEMONJS_SETUP_ROOTS: /app/workspace
-      ALX_PRIVILEGED_MODE: disabled
+      ALX_PRIVILEGED_MODE: ${ALX_PRIVILEGED_MODE:-enabled}
+      ALX_PLUGIN_GITHUB_API_MIRROR: ${ALX_PLUGIN_GITHUB_API_MIRROR:-}
+      ALX_PLUGIN_DOWNLOAD_MIRRORS: ${ALX_PLUGIN_DOWNLOAD_MIRRORS:-}
+      ALX_SNOWLUMA_ENABLED: ${ALX_SNOWLUMA_ENABLED:-0}
     volumes:
-      - ./data:/data
+      - ./data:/root
       - ./workspace:/app/workspace
     healthcheck:
       test: ['CMD-SHELL', 'curl -fsS http://127.0.0.1:17390/healthz >/dev/null']
@@ -664,6 +671,11 @@
       retries: 3
       start_period: 20s</code></pre>
 <button class="copy">复制</button>
+</div>
+
+<div class="warn">
+  <b>升级注意</b>
+  新版镜像的数据目录从 <code>/data</code> 改成了 <code>/root</code>。如果你之前用过旧版 compose，把 <code>./data:/data</code> 换成 <code>./data:/root</code>，否则容器重建后项目数据会“丢失”（实际还在宿主机上，只是没挂进去）。
 </div>
 
 <h3>首次启动与界面</h3>
@@ -1221,7 +1233,9 @@ yarn dev</code></pre>
   <p style="margin-top:0"><strong>下载</strong></p>
   <ul style="margin-bottom:0">
     <li>电脑版 ALemonX（Releases）：<a href="https://github.com/lemonade-lab/alemonx/releases" target="_blank" rel="noopener">github.com/lemonade-lab/alemonx/releases</a></li>
+    <li>下载直链规则：<code>https://github.com/lemonade-lab/alemonx/releases/download/{版本}/{包名}</code></li>
     <li>国内代理：<code>https://download.alemonjs.com/application/alemonx/{版本}/{包名}</code></li>
+    <li>当前最新版本：<strong>v0.3.12</strong>（版本号以 Releases 页为准）</li>
     <li>手机 App：<a href="https://download.alemonjs.com/application/alemonapp/app-universal-release.apk" target="_blank" rel="noopener">app-universal-release.apk</a></li>
     <li>测试插件：<a href="https://marketplace.visualstudio.com/items?itemName=lemonadex.alemonjs-testone" target="_blank" rel="noopener">ALemonJS TestOne</a></li>
   </ul>
