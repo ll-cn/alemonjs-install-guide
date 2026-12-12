@@ -562,11 +562,48 @@
 
 <h2 id="s1"><span class="num">02</span>电脑版 ALemonX 安装（Windows / macOS / Linux）</h2>
 
-<p>三种装法，任选其一。中国大陆网络优先看方式 B（手动包）。</p>
+<p>先分清一件事：Releases 里其实是<strong>两套东西</strong>——图形化的 <strong>ALemonX Desktop（桌面工作台）</strong>，和命令行的 <strong>alx</strong>。普通用户直接装 Desktop 就行。</p>
 
-<p>装好启动后就是官网所说的 <strong>ALemonX Desktop（桌面工作台）</strong>，界面在浏览器里打开，首次会进入引导页让你选目标。</p>
+<table>
+  <thead><tr><th style="width:22%"></th><th style="width:34%">ALemonX Desktop</th><th>alx 命令行版</th></tr></thead>
+  <tbody>
+    <tr><td>包名</td><td><code>alemonx-desktop-*</code></td><td><code>alx-*</code></td></tr>
+    <tr><td>形态</td><td>桌面应用，双击启动</td><td>单个可执行文件，终端运行</td></tr>
+    <tr><td>界面</td><td>自带窗口</td><td>浏览器打开 <code>127.0.0.1:17390</code></td></tr>
+    <tr><td>适合</td><td>日常使用、装插件、看日志</td><td>服务器、NAS、自动化</td></tr>
+  </tbody>
+</table>
 
-<h3>方式 A：一行命令脚本安装<span class="tag">最省事</span></h3>
+<p>下面三种装法，任选其一。中国大陆网络优先走手动下载。</p>
+
+<h3>方式 A：ALemonX Desktop 桌面版<span class="tag">普通用户首选</span></h3>
+
+<ol class="steps">
+  <li>
+    打开 <a href="https://github.com/lemonade-lab/alemonx/releases" target="_blank" rel="noopener">GitHub Releases</a>，在 Assets 里找 <code>alemonx-desktop-</code> 开头的文件：
+    <table>
+      <thead><tr><th style="width:34%">系统</th><th>文件</th></tr></thead>
+      <tbody>
+        <tr><td>Windows x64（推荐）</td><td><code>alemonx-desktop-windows_amd64-installer.exe</code></td></tr>
+        <tr><td>Windows x64（免安装）</td><td><code>alemonx-desktop-windows_amd64.zip</code></td></tr>
+        <tr><td>macOS Apple 芯片</td><td><code>alemonx-desktop-macos_arm64.zip</code></td></tr>
+        <tr><td>Linux x64</td><td><code>alemonx-desktop-linux_amd64.tar.gz</code></td></tr>
+        <tr><td>Linux ARM64</td><td><code>alemonx-desktop-linux_arm64.tar.gz</code></td></tr>
+      </tbody>
+    </table>
+  </li>
+  <li>
+    Windows 跑 <code>-installer.exe</code> 按提示装完启动；<code>.zip</code> 解压后双击运行。macOS 的 <code>.zip</code> 解压得到 <code>.app</code>，首次打开如被拦截，去「系统设置 → 隐私与安全性」点「仍要打开」。
+  </li>
+  <li>
+    想核对完整性的话，同目录有 <code>alemonx-desktop-SHA256SUMS</code>，下载完比对一下即可。
+  </li>
+  <li>
+    启动后直接进入引导页，不用浏览器手动开地址。后续操作见下面「首次启动与界面」。
+  </li>
+</ol>
+
+<h3>方式 B：命令行脚本安装<span class="tag">最省事</span></h3>
 
 <p><strong>Windows</strong>：开始菜单搜索 “PowerShell” 打开，粘贴执行：</p>
 
@@ -583,15 +620,19 @@
 
 <div class="warn">
   <b>注意</b>
-  脚本要从 GitHub 拉取文件，国内经常超时。失败就改用方式 B；如果提示“禁止运行脚本”，先在 PowerShell 里执行
+  脚本要从 GitHub 拉取文件，国内经常超时。失败就改用下面的手动下载；如果提示“禁止运行脚本”，先在 PowerShell 里执行
   <code>Set-ExecutionPolicy -Scope Process Bypass</code> 再重试（只对当前窗口生效）。
 </div>
 
-<h3>方式 B：手动下载压缩包<span class="tag">国内推荐</span></h3>
+<h3>方式 C：命令行版手动下载<span class="tag">国内推荐</span></h3>
+
+<p>同一页 Releases 里，<code>alx-</code> 开头的才是命令行版。别下成 <code>alemonx-desktop-</code>，那两个装法不一样。</p>
+
+<img class="shot" src="assets/phone/desktop-downloads.png" alt="GitHub Releases 的 Assets 列表，包含 alemonx-desktop 系列与 alx 系列两套包">
+<p class="shot-cap">Assets 列表上半部分是 <code>alemonx-desktop-*</code>（桌面版），下半部分是 <code>alx-*</code>（命令行版）</p>
 
 <ol class="steps">
   <li>
-    打开 <a href="https://github.com/lemonade-lab/alemonx/releases" target="_blank" rel="noopener">GitHub Releases</a>，
     按你的系统挑包：
     <table>
       <thead><tr><th style="width:32%">系统</th><th>文件</th></tr></thead>
@@ -636,7 +677,12 @@
   右键 <code>alx.exe</code> → 以管理员身份运行；同时把该目录加入 Windows Defender 排除项，避免 exe 被误删。
 </div>
 
-<h3>方式 C：Docker<span class="tag">服务器 / NAS</span></h3>
+<div class="note">
+  <b>选哪个</b>
+  只想用图形界面管理机器人，直接用上面的 <strong>ALemonX Desktop</strong>（<code>alemonx-desktop-*.exe</code>），装完就是桌面应用，不用敲命令。下面的 <code>alx</code> 命令行版更适合服务器、自动化脚本，或者你想用 PM2 常驻托管时。
+</div>
+
+<h3>方式 D：Docker<span class="tag">服务器 / NAS</span></h3>
 
 <p>在任意目录建 <code>docker-compose.yml</code>，然后 <code>docker compose up -d</code>：</p>
 
@@ -697,6 +743,12 @@
   <li>
     已有现成项目的话，在<strong>管理</strong>页选「添加本地目录」或「从 Git 克隆」，不用重新创建。
   </li>
+</ol>
+
+<img class="shot full" src="assets/phone/desktop01.png" alt="ALemonX Desktop 引导页：你现在想做什么，部署 / 开发 / 管理三入口，下方为运行页启动前台">
+<p class="shot-cap">引导页选目标 → 项目进入左侧列表 → 点「运行」→ 在「前台运行」点「启动前台」</p>
+
+<ol class="steps" start="5">
   <li>
     项目出现在左侧列表后，<strong>点项目名称，再点右侧的「运行」</strong>。
   </li>
