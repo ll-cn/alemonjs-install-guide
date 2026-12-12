@@ -564,6 +564,8 @@
 
 <p>三种装法，任选其一。中国大陆网络优先看方式 B（手动包）。</p>
 
+<p>装好启动后就是官网所说的 <strong>ALemonX Desktop（桌面工作台）</strong>，界面在浏览器里打开，首次会进入引导页让你选目标。</p>
+
 <h3>方式 A：一行命令脚本安装<span class="tag">最省事</span></h3>
 
 <p><strong>Windows</strong>：开始菜单搜索 “PowerShell” 打开，粘贴执行：</p>
@@ -572,7 +574,6 @@
 <pre><code>irm https://raw.githubusercontent.com/lemonade-lab/alemonx/main/scripts/install.ps1 | iex</code></pre>
 <button class="copy">复制</button>
 </div>
-
 <p><strong>macOS / Linux / FreeBSD</strong>：在终端执行：</p>
 
 <div class="codewrap">
@@ -685,19 +686,38 @@
     启动后终端会打印访问地址，默认是 <strong><code>http://127.0.0.1:17390</code></strong>。浏览器打开它。
   </li>
   <li>
-    进入引导页，按目的选：
+    首次进入会看到引导页「<strong>你现在想做什么？</strong>」，三个入口按目的选：
     <ul>
-      <li>只想体验机器人 → 选<strong>源码版机器人</strong>模板，开箱能跑。</li>
-      <li>要自己写代码 → 选<strong>开发模板</strong>，生成可编辑的项目骨架。</li>
+      <li><strong>部署</strong> —— 部署源码版、手机版或 Web 版机器人。只想把机器人跑起来就选这个。</li>
+      <li><strong>开发</strong> —— 按需选择并创建 AlemonJS 开发模板，会引导你检查环境、填写项目名称。要自己写指令选这个。</li>
+      <li><strong>管理</strong> —— 已经有可用项目时进入管理面板。</li>
     </ul>
+    选完只会展示必要的步骤，并在需要时检查你的环境。
   </li>
   <li>
-    项目页里可以“创建项目 / 导入本地目录 / 克隆 Git 仓库”，进来先做一次<strong>环境与依赖检查</strong>，缺什么这里会直接提示。
+    已有现成项目的话，在<strong>管理</strong>页选「添加本地目录」或「从 Git 克隆」，不用重新创建。
   </li>
   <li>
-    运行页里看端口、升级或重装依赖，然后二选一：<strong>前台运行</strong>（方便看实时输出、改完即时重启）或 <strong>PM2 后台启动</strong>（关掉窗口也继续跑）。
+    项目出现在左侧列表后，<strong>点项目名称，再点右侧的「运行」</strong>。
+  </li>
+  <li>
+    运行页先看首页的项目名称和<strong>依赖状态</strong>：显示「已安装」说明依赖没问题；不是的话点「控制 → 一键升级」补齐。
+  </li>
+  <li>
+    在<strong>前台运行</strong>那一行点「启动前台」，按弹窗确认。前台运行会直接启动机器人，方便查看输出。
+  </li>
+  <li>
+    需要配置平台时，按<strong>连接平台</strong>填写项目对应的配置。
+  </li>
+  <li>
+    想让它关掉窗口也继续跑，用下面的<strong>后台运行 → 注册</strong>（走 PM2）。如果提示「未能获取 PM2 进程」，在工作台安装后再注册。
   </li>
 </ol>
+
+<div class="note">
+  <b>右侧导航栏</b>
+  运行页右侧还有「配置 / 背包 / 插件 / 连接」几个入口，底部是「应用 / 测试 / 聊天 / 运维」。「背包」就是已装插件列表，「连接」对应平台配置，和手机版 App 的位置一一对应。
+</div>
 
 <p>目录约定（大概知道东西放哪就行）：</p>
 
